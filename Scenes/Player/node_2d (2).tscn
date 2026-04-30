@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b7itrnnhqcqxr"]
+
+[ext_resource type="Texture2D" uid="uid://csmxgjdjdtjlb" path="res://Asset/Sprites/sunflower.png" id="1_x44sj"]
+
+[node name="Player" type="Node2D" unique_id=1454771996]
+z_index = 1
+
+[node name="SunflowerSprites" type="Sprite2D" parent="." unique_id=171311558]
+position = Vector2(982.25, 523.5)
+scale = Vector2(0.21191408, 0.19433594)
+texture = ExtResource("1_x44sj")

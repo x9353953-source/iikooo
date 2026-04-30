@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bomk3jubdpmxw"]
+
+[ext_resource type="Script" uid="uid://dh2r3f21drkth" path="res://Scenes/UI/main_menu.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c6tgnkqeo3l42" path="res://Asset/Sprites/UIbackground.jpg" id="2"]
+[ext_resource type="Texture2D" uid="uid://b6qignatffv0g" path="res://Asset/Sprites/UItilete.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bcni5lv8dhigs" path="res://Asset/Sprites/Focus Button.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://c5to2t87p1tcr" path="res://Asset/Sprites/Relax Button.png" id="5"]
+
+[node name="MainMenu" type="Control" unique_id=347512182]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1052434114]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=469165703]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -218.0
+offset_bottom = 218.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0015378, 1.1850833)
+theme_override_constants/separation = 76
+alignment = 1
+
+[node name="Title" type="TextureRect" parent="." unique_id=539014618]
+custom_minimum_size = Vector2(720, 210)
+layout_mode = 0
+offset_left = 596.0
+offset_top = 285.0
+offset_right = 1316.0
+offset_bottom = 495.0
+size_flags_horizontal = 4
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ModeButtons" type="HBoxContainer" parent="." unique_id=1779031963]
+layout_mode = 0
+offset_left = 502.0
+offset_top = 486.0
+offset_right = 1432.0
+offset_bottom = 850.5858
+size_flags_horizontal = 4
+theme_override_constants/separation = 90
+alignment = 1
+
+[node name="FocusButton" type="TextureButton" parent="ModeButtons" unique_id=1406586549]
+custom_minimum_size = Vector2(420, 180)
+layout_mode = 2
+tooltip_text = "Focus mode"
+texture_normal = ExtResource("4")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="RelaxButton" type="TextureButton" parent="ModeButtons" unique_id=94122528]
+custom_minimum_size = Vector2(420, 180)
+layout_mode = 2
+tooltip_text = "Relaxation mode"
+texture_normal = ExtResource("5")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="pressed" from="ModeButtons/FocusButton" to="." method="_on_focus_pressed"]
+[connection signal="pressed" from="ModeButtons/RelaxButton" to="." method="_on_relax_pressed"]

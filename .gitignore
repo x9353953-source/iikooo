@@ -1,0 +1,40 @@
+# Godot editor cache and generated files
+.godot/
+.import/
+
+# Godot export templates/build folders
+/android/
+/build/
+/dist/
+/exports/
+
+# Godot export artifacts
+*.apk
+*.aab
+*.exe
+*.dmg
+*.app
+*.pck
+*.zip
+*.ipa
+*.x86_64
+*.arm64
+*.wasm
+
+# Export credentials can contain local or sensitive signing data
+export_credentials.cfg
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

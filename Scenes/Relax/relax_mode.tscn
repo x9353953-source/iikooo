@@ -1,0 +1,402 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Relax/relax_mode.gd" id="1"]
+[ext_resource type="Script" path="res://Scenes/Common/focus_data_source.gd" id="2"]
+[ext_resource type="Texture2D" path="res://Asset/Sprites/background.png" id="3"]
+[ext_resource type="Texture2D" path="res://Asset/Sprites/sunflower.png" id="4"]
+[ext_resource type="Script" path="res://Scenes/Relax/plant_visual.gd" id="5"]
+
+[node name="RelaxMode" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="FocusDataSource" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ForestLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LogicVine" type="Control" parent="ForestLayer"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1015.0
+offset_top = 635.0
+offset_right = 1505.0
+offset_bottom = 795.0
+mouse_filter = 2
+script = ExtResource("5")
+plant_kind = "vine"
+
+[node name="CalmingGrass" type="Control" parent="ForestLayer"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 570.0
+offset_top = 610.0
+offset_right = 790.0
+offset_bottom = 805.0
+mouse_filter = 2
+script = ExtResource("5")
+plant_kind = "grass"
+
+[node name="SunflowerGlow" type="ColorRect" parent="ForestLayer"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 760.0
+offset_top = 300.0
+offset_right = 1100.0
+offset_bottom = 705.0
+pivot_offset = Vector2(170, 202)
+color = Color(1, 0.86, 0.18, 0.18)
+mouse_filter = 2
+
+[node name="Sunflower" type="TextureRect" parent="ForestLayer"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 770.0
+offset_top = 315.0
+offset_right = 1090.0
+offset_bottom = 685.0
+pivot_offset = Vector2(160, 185)
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LightDot" type="ColorRect" parent="ForestLayer"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 915.0
+offset_top = 515.0
+offset_right = 945.0
+offset_bottom = 545.0
+color = Color(1, 0.92, 0.34, 1)
+
+[node name="BirdGroup" type="Label" parent="ForestLayer"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -160.0
+offset_top = 210.0
+offset_right = 300.0
+offset_bottom = 270.0
+theme_override_font_sizes/font_size = 36
+text = "消息  消息  消息"
+
+[node name="Cloud" type="ColorRect" parent="ForestLayer"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 720.0
+offset_top = 240.0
+offset_right = 1210.0
+offset_bottom = 390.0
+color = Color(0.87, 0.93, 0.96, 0.58)
+
+[node name="BlurOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.85, 0.91, 0.95, 0.22)
+mouse_filter = 2
+
+[node name="SunLayer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopHud" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 28.0
+offset_right = -40.0
+offset_bottom = 146.0
+grow_horizontal = 2
+
+[node name="TopHBox" type="HBoxContainer" parent="TopHud"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="PhaseBox" type="VBoxContainer" parent="TopHud/TopHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PhaseLabel" type="Label" parent="TopHud/TopHBox/PhaseBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "阶段一：静息测量"
+
+[node name="InstructionLabel" type="Label" parent="TopHud/TopHBox/PhaseBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
+text = "保持舒适坐姿，自然呼吸，看向屏幕中心。"
+
+[node name="TimeBox" type="VBoxContainer" parent="TopHud/TopHBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(260, 0)
+
+[node name="TimeCaption" type="Label" parent="TopHud/TopHBox/TimeBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+text = "剩余时间"
+
+[node name="TimeValue" type="Label" parent="TopHud/TopHBox/TimeBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+horizontal_alignment = 1
+text = "04:00"
+
+[node name="TimeBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 155.0
+offset_right = -40.0
+offset_bottom = 179.0
+grow_horizontal = 2
+show_percentage = false
+
+[node name="StatsPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -230.0
+offset_right = -40.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="StatsHBox" type="HBoxContainer" parent="StatsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="FocusBox" type="VBoxContainer" parent="StatsPanel/StatsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FocusTitle" type="Label" parent="StatsPanel/StatsHBox/FocusBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "专注力 F(t)：上/W 增加，下/S 降低"
+
+[node name="FocusValue" type="Label" parent="StatsPanel/StatsHBox/FocusBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "45"
+
+[node name="FocusSlider" type="HSlider" parent="StatsPanel/StatsHBox/FocusBox"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 45.0
+
+[node name="HeadBox" type="VBoxContainer" parent="StatsPanel/StatsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HeadTitle" type="Label" parent="StatsPanel/StatsHBox/HeadBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "头部晃动：左/A 降低，右/D 增加"
+
+[node name="HeadValue" type="Label" parent="StatsPanel/StatsHBox/HeadBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "4.0°"
+
+[node name="HeadSlider" type="HSlider" parent="StatsPanel/StatsHBox/HeadBox"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 30.0
+step = 0.5
+value = 4.0
+
+[node name="ScoreBox" type="VBoxContainer" parent="StatsPanel/StatsHBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(360, 0)
+
+[node name="SunCaption" type="Label" parent="StatsPanel/StatsHBox/ScoreBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "阳光"
+
+[node name="SunValue" type="Label" parent="StatsPanel/StatsHBox/ScoreBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "0"
+
+[node name="NextSunCaption" type="Label" parent="StatsPanel/StatsHBox/ScoreBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "下一次阳光"
+
+[node name="NextSunValue" type="Label" parent="StatsPanel/StatsHBox/ScoreBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "训练阶段开始后生产"
+
+[node name="CalmCaption" type="Label" parent="StatsPanel/StatsHBox/ScoreBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "平静时长"
+
+[node name="CalmValue" type="Label" parent="StatsPanel/StatsHBox/ScoreBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "0%"
+
+[node name="UpgradePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -520.0
+offset_top = -470.0
+offset_right = -40.0
+offset_bottom = -250.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="UpgradeVBox" type="VBoxContainer" parent="UpgradePanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="UpgradeTitle" type="Label" parent="UpgradePanel/UpgradeVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "植物升级"
+
+[node name="SunflowerStatus" type="Label" parent="UpgradePanel/UpgradeVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+text = "Lv1 专注向日葵：需要 25 阳光"
+
+[node name="SunflowerProgress" type="ProgressBar" parent="UpgradePanel/UpgradeVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="GrassStatus" type="Label" parent="UpgradePanel/UpgradeVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+text = "Lv1 静心草：需要 20 阳光"
+
+[node name="GrassProgress" type="ProgressBar" parent="UpgradePanel/UpgradeVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="SkipToTrainingButton" type="Button" parent="UpgradePanel/UpgradeVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "测试：跳到训练阶段"
+
+[node name="ResultPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -230.0
+offset_right = 380.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResultVBox" type="VBoxContainer" parent="ResultPanel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ResultTitle" type="Label" parent="ResultPanel/ResultVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+horizontal_alignment = 1
+text = "训练完成"
+
+[node name="ResultBody" type="Label" parent="ResultPanel/ResultVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "平静时长：0%"
+
+[node name="ResultButtons" type="HBoxContainer" parent="ResultPanel/ResultVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="RestartButton" type="Button" parent="ResultPanel/ResultVBox/ResultButtons"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 64)
+theme_override_font_sizes/font_size = 26
+text = "再来一次"
+
+[node name="MenuButton" type="Button" parent="ResultPanel/ResultVBox/ResultButtons"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 64)
+theme_override_font_sizes/font_size = 26
+text = "主菜单"
+
+[connection signal="pressed" from="ResultPanel/ResultVBox/ResultButtons/RestartButton" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="ResultPanel/ResultVBox/ResultButtons/MenuButton" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="UpgradePanel/UpgradeVBox/SkipToTrainingButton" to="." method="_on_skip_to_training_pressed"]
